@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+:root {
+  --wh-yellow: #FACC15;       /* primary buttons, active chips, step numbers, icon accents. ALWAYS dark ink text on it. NEVER white text on yellow. */
+  --wh-yellow-hover: #EAB308; /* button hover (ink text) */
+  --wh-amber: #A16207;        /* accent words in headings, eyebrow text, link hover, checkbox accent-color, focus rings (4.9:1 on white) */
+  --wh-butter: #FEF9C3;       /* soft icon tiles, badges, the Example texts box (ink or amber text on it) */
+  --wh-ink: #0F172A;          /* headings and body text */
+  --wh-muted: #475569;        /* secondary text */
+  --wh-border: #E7E5E4;       /* borders and dividers */
+  --wh-paper: #FFFDF5;        /* very light warm alternating section background */
+  --wh-white: #FFFFFF;        /* page background, header, hero, cards, footer */
+  --wh-red: #C8103F;          /* form errors only */
+}
+
+@theme inline {
+  --color-background: var(--wh-white);
+  --color-foreground: var(--wh-ink);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-fraunces), Georgia, "Times New Roman", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--wh-white);
+  color: var(--wh-ink);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* H1 and H2 use the serif heading font; smaller headings stay in the sans body font */
+h1, h2 {
+  font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+h3, h4 {
+  font-weight: 700;
+}
+
+.font-serif-heading {
+  font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
+}
+
+/* Checkboxes use the amber accent */
+input[type="checkbox"] {
+  accent-color: var(--wh-amber);
+}
+
+/* Primary button: yellow fill, INK text (never white), darker yellow on hover */
+.btn-primary {
+  background: var(--wh-yellow);
+  color: var(--wh-ink);
+  font-weight: 700;
+  transition: background 0.15s ease;
+}
+.btn-primary:hover {
+  background: var(--wh-yellow-hover);
+}
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Outline button: ink border + ink text, yellow background on hover */
+.btn-outline {
+  color: var(--wh-ink);
+  border: 2px solid var(--wh-ink);
+  background: transparent;
+  font-weight: 600;
+  transition: background 0.15s ease;
+}
+.btn-outline:hover {
+  background: var(--wh-yellow);
+}
+
+/* Links on white: ink, underlined, amber on hover */
+.link-ink {
+  color: var(--wh-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.link-ink:hover {
+  color: var(--wh-amber);
+}
+
+/* Accent text link (e.g. "See products") */
+.link-accent {
+  color: var(--wh-amber);
+  font-weight: 600;
+}
+.link-accent:hover {
+  color: var(--wh-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Nav and footer links: ink or muted, amber on hover */
+.link-nav {
+  color: var(--wh-ink);
+  transition: color 0.15s ease;
+}
+.link-nav:hover {
+  color: var(--wh-amber);
+}
+.link-muted {
+  color: var(--wh-muted);
+  transition: color 0.15s ease;
+}
+.link-muted:hover {
+  color: var(--wh-amber);
+}
+
+/* Cards: white, rounded, soft shadow */
+.card {
+  background: var(--wh-white);
+  border: 1px solid var(--wh-border);
+  border-radius: 1rem;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+}
+
+/* Soft butter tile that holds an icon */
+.icon-tile {
+  background: var(--wh-butter);
+  color: var(--wh-amber);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.875rem;
+  flex-shrink: 0;
+}
+
+/* Yellow step number with ink text */
+.step-number {
+  background: var(--wh-yellow);
+  color: var(--wh-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Small soft butter badge */
+.badge-butter {
+  background: var(--wh-butter);
+  color: var(--wh-ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  display: inline-block;
+}
+
+/* Eyebrow label: amber text */
+.eyebrow {
+  color: var(--wh-amber);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Filter / category chips */
+.chip {
+  display: inline-block;
+  background: var(--wh-white);
+  color: var(--wh-ink);
+  border: 1px solid var(--wh-border);
+  border-radius: 9999px;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.chip:hover {
+  border-color: var(--wh-amber);
+}
+.chip-active {
+  background: var(--wh-yellow);
+  border-color: var(--wh-yellow);
+  color: var(--wh-ink);
+}
+.chip-active:hover {
+  background: var(--wh-yellow-hover);
+  border-color: var(--wh-yellow-hover);
+}
+
+/* Keyboard focus */
+:focus-visible {
+  outline: 2px solid var(--wh-amber);
+  outline-offset: 2px;
+}
